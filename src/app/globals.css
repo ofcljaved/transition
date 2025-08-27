@@ -1,8 +1,23 @@
 @import "tailwindcss";
 
+@property --tw-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 35deg;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --pattern: #b8b4ff;
+
+  --tw-border-background: var(--background);
 }
 
 @theme inline {
@@ -10,17 +25,63 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --border-angle-0: 0deg;
+  --border-angle-45: 45deg;
+  --border-angle-90: 90deg;
+  --border-angle-135: 135deg;
+  --border-angle-180: 180deg;
+  --border-angle-225: 225deg;
+  --border-angle-270: 270deg;
+  --border-angle-315: 315deg;
+  --border-angle-360: 360deg;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --pattern: #1b1b1b;
+    --tw-border-background: var(--background);
   }
 }
 
+@theme {
+  @keyframes rotation {
+    100% {
+      --angle: 360deg;
+    }
+  }
+}
+
+@utility border-background-* {
+  --tw-border-background: --value(--color-*, [color]);
+}
+
+@utility mask-border-* {
+  --tw-border-mask: --value(--color-*, [color]);
+}
+
+@utility bg-border-* {
+  --tw-border-angle: --value(--border-angle-*, [angle], [*]);
+  background:
+    linear-gradient(var(--tw-border-angle),
+      var(--tw-border-mask, var(--tw-border-background)),
+      var(--tw-border-background)) padding-box,
+    linear-gradient(var(--tw-border-angle),
+      var(--tw-gradient-from) var(--tw-gradient-from-position),
+      var(--tw-gradient-via) var(--tw-gradient-via-position),
+      var(--tw-gradient-to) var(--tw-gradient-to-position)) border-box;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100svh;
+  background-image:
+    linear-gradient(86deg, var(--background) 2vw, var(--pattern) 2vw, var(--pattern) 2.5vw, transparent 2.5vw, transparent 4vw, var(--pattern) 4vw, var(--pattern) 4.5vw, var(--background) 4.5vw, transparent 95.5vw),
+    linear-gradient(93deg, transparent 4.5vw, var(--background) 95.5vw, var(--pattern) 95.5vw, var(--pattern) 96vw, transparent 96vw, transparent 97.5vw, var(--pattern) 97.5vw, var(--pattern) 98vw, var(--background) 98vw),
+    repeating-linear-gradient(var(--angle), transparent 2vw, var(--pattern) 2vw, var(--pattern) 2.1vw, transparent 2.1vw, transparent 2.5vw);
+  animation: rotation 180s infinite linear;
 }
